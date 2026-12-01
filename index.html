@@ -4,42 +4,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Pierre</title>
+    <title>Portfólio - Pierre</title>
 
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
 </head>
 
 <body>
 
-    <a-scene>
-        <a-sky color="#20202a"></a-sky>
+<a-scene background="color: #eeeeee">
 
-        <a-plane
-            position="0 0 -4"
-            rotation="-90 0 0"
-            width="12"
-            height="12"
-            color="#eeeeee">
-        </a-plane>
+    <!-- Chão -->
+    <a-plane position="0 0 -5"
+        rotation="-90 0 0"
+        width="12" height="12"
+        color="#dddddd">
+    </a-plane>
 
-        <a-box
-            position="0 2 -5"
-            width="5"
-            height="4"
-            depth="0.2"
-            color="#ffffff">
-        </a-box>
+    <!-- Parede -->
+    <a-box position="0 2 -6"
+        width="12" height="4" depth="0.2"
+        color="#ffffff">
+    </a-box>
 
-        <a-text
-            value="PORTFOLIO"
-            position="0 2.5 -4.8"
-            align="center"
-            color="#222222"
-            width="5">
-        </a-text>
+    <!-- Título -->
+    <a-text value="PIERRE | PORTFOLIO"
+        position="0 3.2 -5.85"
+        align="center"
+        color="#222222"
+        width="6">
+    </a-text>
 
-        <a-camera position="0 1.6 0"></a-camera>
-    </a-scene>
+    <!-- Quadros -->
+    <a-box position="-3 1.8 -5.8"
+        width="1.8" height="2.2" depth="0.1"
+        color="#ffffff">
+    </a-box>
+
+    <a-text value="PROJETO 01"
+        position="-3 0.5 -5.7"
+        align="center"
+        color="#222222"
+        width="3">
+    </a-text>
+
+    <a-box position="0 1.8 -5.8"
+        width="1.8" height="2.2" depth="0.1"
+        color="#ffffff">
+    </a-box>
+
+    <a-text value="PROJETO 02"
+        position="0 0.5 -5.7"
+        align="center"
+        color="#222222"
+        width="3">
+    </a-text>
+
+    <a-box position="3 1.8 -5.8"
+        width="1.8" height="2.2" depth="0.1"
+        color="#ffffff">
+    </a-box>
+
+    <a-text value="PROJETO 03"
+        position="3 0.5 -5.7"
+        align="center"
+        color="#222222"
+        width="3">
+    </a-text>
+
+    <!-- Câmera -->
+    <a-camera position="0 1.6 0"></a-camera>
+
+</a-scene>
 
 </body>
 </html>
