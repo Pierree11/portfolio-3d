@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,57 +6,250 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfólio - Pierre</title>
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #revista {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.94);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #pagina {
+            max-height: 75vh;
+            max-width: 90%;
+            object-fit: contain;
+            margin: 15px auto;
+            display: block;
+        }
+
+        .controles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #fechar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
+<div id="revista">
+    <button id="fechar" onclick="fecharRevista()">Fechar ✕</button>
+
+    <h2>GAME ROOM</h2>
+
+    <img id="pagina" src="" alt="Página da revista">
+
+    <div class="controles">
+        <button onclick="mudarPagina(-1)">← Anterior</button>
+        <span id="contador">Página 1 de 10</span>
+        <button onclick="mudarPagina(1)">Próxima →</button>
+    </div>
+</div>
+
 <a-scene background="color: #eeeeee">
 
-    <a-plane position="0 0 -5" rotation="-90 0 0"
-        width="12" height="12" color="#dddddd"></a-plane>
+    <a-plane position="0 0 -5"
+        rotation="-90 0 0"
+        width="12" height="12"
+        color="#dddddd">
+    </a-plane>
 
-    <a-box position="0 2 -6" width="12" height="4"
-        depth="0.2" color="#ffffff"></a-box>
+    <a-box position="0 2 -6"
+        width="12" height="4"
+        depth="0.2"
+        color="#ffffff">
+    </a-box>
 
     <a-text value="PIERRE | PORTFOLIO"
-        position="0 3.3 -5.85" align="center"
-        color="#222222" width="6"></a-text>
+        position="0 3.35 -5.85"
+        align="center"
+        color="#222222"
+        width="7">
+    </a-text>
 
-    <!-- Quadro 1 -->
-    <a-box position="-3 1.8 -5.8"
-        width="2" height="2.5" depth="0.08" color="#222222"></a-box>
+    <!-- PROJETO 1: BONES -->
+
+    <a-box position="-3 1.9 -5.8"
+        width="2" height="2.5"
+        depth="0.08" color="#222222">
+    </a-box>
 
     <a-image src="desenho.png"
-        position="-3 1.8 -5.74"
-        width="1.85" height="2.35"></a-image>
+        position="-3 1.9 -5.74"
+        width="1.85" height="2.35">
+    </a-image>
 
-    <a-text value="PROJETO 01"
+    <a-text value="BONES"
         position="-3 0.35 -5.7"
-        align="center" color="#222222" width="3"></a-text>
+        align="center" color="#222222"
+        width="3">
+    </a-text>
 
-    <!-- Quadro 2 -->
-    <a-box position="0 1.8 -5.8"
-        width="2" height="2.5" depth="0.08" color="#222222"></a-box>
+    <a-text value="ILUSTRACAO"
+        position="-3 0.08 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
+
+    <a-text value="Ilustracao feita por Pierre"
+        position="-3 -0.12 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
+
+
+    <!-- PROJETO 2: NIGHTMARES -->
+
+    <a-box position="0 1.9 -5.8"
+        width="2" height="2.5"
+        depth="0.08" color="#222222">
+    </a-box>
 
     <a-image src="nightmares.png"
-        position="0 1.8 -5.74"
-        width="1.85" height="2.35"></a-image>
+        position="0 1.9 -5.74"
+        width="1.85" height="2.35">
+    </a-image>
 
     <a-text value="NIGHTMARES"
         position="0 0.35 -5.7"
-        align="center" color="#222222" width="3"></a-text>
+        align="center" color="#222222"
+        width="3">
+    </a-text>
 
-    <!-- Quadro 3 -->
-    <a-box position="3 1.8 -5.8"
-        width="2" height="2.5" depth="0.08" color="#222222"></a-box>
+    <a-text value="DESIGN GRAFICO"
+        position="0 0.08 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
 
-    <a-text value="EM BREVE"
-        position="3 1.8 -5.7"
-        align="center" color="#222222" width="3"></a-text>
+    <a-text value="Capa de album"
+        position="0 -0.12 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
 
-    <a-camera position="0 1.6 0"></a-camera>
+
+    <!-- PROJETO 3: GAME ROOM -->
+
+    <a-box position="3 1.9 -5.8"
+        width="2" height="2.5"
+        depth="0.08" color="#222222">
+    </a-box>
+
+    <a-image
+        src="P%C3%A1g%201.jpg"
+        position="3 1.9 -5.74"
+        width="1.85" height="2.35"
+        class="clickable"
+        open-magazine>
+    </a-image>
+
+    <a-text value="GAME ROOM"
+        position="3 0.35 -5.7"
+        align="center" color="#222222"
+        width="3">
+    </a-text>
+
+    <a-text value="DESIGN EDITORIAL"
+        position="3 0.08 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
+
+    <a-text value="Revista de games"
+        position="3 -0.12 -5.7"
+        align="center" color="#444444"
+        width="2.5">
+    </a-text>
+
+    <a-text value="Clique para visualizar"
+        position="3 -0.35 -5.7"
+        align="center" color="#666666"
+        width="2.5">
+    </a-text>
+
+    <a-camera position="0 1.6 0">
+        <a-entity cursor="rayOrigin: mouse"
+            raycaster="objects: .clickable">
+        </a-entity>
+    </a-camera>
 
 </a-scene>
+
+<script>
+    const paginas = [
+        "P%C3%A1g%201.jpg",
+        "P%C3%A1g%202.jpg",
+        "P%C3%A1g%203.jpg",
+        "P%C3%A1g%204.jpg",
+        "P%C3%A1g%205.jpg",
+        "P%C3%A1g%206.jpg",
+        "P%C3%A1g%207.jpg",
+        "P%C3%A1g%208.jpg",
+        "P%C3%A1g%209.jpg",
+        "P%C3%A1g%2010.jpg"
+    ];
+
+    let paginaAtual = 0;
+
+    function abrirRevista() {
+        paginaAtual = 0;
+        document.getElementById("revista").style.display = "block";
+        atualizarPagina();
+    }
+
+    function fecharRevista() {
+        document.getElementById("revista").style.display = "none";
+    }
+
+    function mudarPagina(direcao) {
+        const novaPagina = paginaAtual + direcao;
+
+        if (novaPagina >= 0 && novaPagina < paginas.length) {
+            paginaAtual = novaPagina;
+            atualizarPagina();
+        }
+    }
+
+    function atualizarPagina() {
+        document.getElementById("pagina").src = paginas[paginaAtual];
+        document.getElementById("contador").textContent =
+            `Página ${paginaAtual + 1} de ${paginas.length}`;
+    }
+
+    AFRAME.registerComponent("open-magazine", {
+        init: function () {
+            this.el.addEventListener("click", abrirRevista);
+        }
+    });
+</script>
 
 </body>
 </html>
